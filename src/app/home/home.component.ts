@@ -11,25 +11,26 @@ import { AuthenticationService } from '../authentication.service';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css']
+  styleUrls: ['./home.component.css'],
 })
 export class HomeComponent {
-
   constructor(
     private router: Router,
     protected backendService: BackendService,
     protected route: ActivatedRoute,
     private http: HttpClient,
     protected auth: AuthenticationService
-  ) { }
+  ) {}
 
   async ngOnInit() {
     await this.auth.authorized();
-    setTimeout(async ()=>{
-      if(!await this.auth.authorized()){
-        alert("No estas autorizado");
-        window.location.replace("http://"+window.location.host+"/menu-sagep");
+    setTimeout(async () => {
+      if (!(await this.auth.authorized())) {
+        alert('No estas autorizado');
+        window.location.replace(
+          'http://' + window.location.host + '/menu-sagep'
+        );
       }
-    },7000);
+    }, 7000);
   }
 }
