@@ -1,0 +1,173 @@
+<div class="container-fluid" style="margin-top: 20px;">
+    <!-- Return button -->
+    <div class="row" style="margin-top: 30px">
+      <div class="col-12">
+        <h2 style="
+          color: rgb(105, 105, 105);
+          margin-bottom: 30px;
+          margin-top: 30px;
+          text-align: center;
+        ">
+          Resistance configuration
+        </h2>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-6">
+            <label for="project">Model:</label>
+        </div>
+        <div class="col-6">
+          <label for="time">T1/T2:</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6">
+            <label for="project">BIL (kV):</label>
+        </div>
+        <div class="col-6">
+          <label for="bil">Total phases:</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-8"></div>
+  
+        <div class="col-2 form-group">
+          <button type="button" class="btn btn-success" style="margin-top: 30px;">
+            Save
+          </button>
+        </div>
+  
+        <div class="col-2 form-group">
+          <button type="button" data-bs-toggle="modal" data-bs-target="#createComponentModal" class="btn btn-primary"
+            style="margin-top: 30px;" (click)="cleanModal()">
+            Add Phase
+          </button>
+        </div>
+      </div>
+      <div class="row text-center pt-4">
+        <h3>Table</h3>
+      </div>
+      <div class="table-responsive pb-3" style="margin-top: 30px;">
+        <table class="table table-light table-striped">
+          <thead>
+            <tr class="table-success">
+              <th scope="col">Phase</th>
+              <th scope="col">Resistance</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <tr *ngFor="let component of components; index as i">
+              <td>{{component.phase}}</td>
+              <td>{{component.value}}</td>
+              <td>
+                <button type="button" (click)="clickComponent(i)" data-bs-toggle="modal"
+                  data-bs-target="#editComponentModal" class="btn btn-warning">
+                  Edit
+                </button>
+                <button type="button" (click)="clickComponent(i)" data-bs-toggle="modal"
+                data-bs-target="#deleteComponentModal" class="btn btn-danger">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Agregar Componente -->
+  <div class="modal fade" id="createComponentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5">
+            Add Phase
+          </h1>
+  
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+  
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="form-label">Phase</label>
+              <input type="text" [(ngModel)]="componentPhase" class="form-control">
+            </div>
+  
+            <div class="col-6">
+                <label class="form-label">Resistance</label>
+                <input type="text" [(ngModel)]="componentResistance" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" (click)="addComponent()" class="btn btn-primary" data-bs-dismiss="modal">
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Editar Componente -->
+  <div class="modal fade" id="editComponentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5">
+            Edit Test
+          </h1>
+  
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+  
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="form-label">Phase</label>
+              <input type="text" [(ngModel)]="editedComponent.phase" class="form-control">
+            </div>
+  
+            <div class="col-6">
+                <label class="form-label">Resistance</label>
+                <input type="text" [(ngModel)]="editedComponent.resistance" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" (click)="editComponent()" class="btn btn-primary" data-bs-dismiss="modal">
+            Edit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal Eliminar Componente -->
+  <div class="modal fade" id="deleteComponentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5">
+            Delete
+          </h1>
+  
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+  
+        <div class="modal-body">
+            You are about to delete a configuration. Are you sure?
+        </div>
+  
+        <div class="modal-footer">
+          <button type="button" (click)="deleteComponent()" class="btn btn-danger" data-bs-dismiss="modal">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
