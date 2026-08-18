@@ -1,396 +1,627 @@
-<div class="container-fluid" style="margin-top: 20px;">
-    <!-- Return button -->
-    <div class="row" style="margin-top: 30px">
-      <div class="col-12">
-        <h2 style="
+<div class="container-fluid" style="margin-top: 20px">
+  <!-- Return button -->
+  <div class="row" style="margin-top: 30px">
+    <div class="col-12">
+      <h2
+        style="
           color: rgb(105, 105, 105);
           margin-bottom: 30px;
           margin-top: 30px;
           text-align: center;
-        ">
-          Test PT-03
-        </h2>
+        "
+      >
+        Test PT-03
+      </h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <label for="project">PH:</label>
+        <ng-multiselect-dropdown
+          [settings]="SingleSettings"
+          [data]="phs"
+          [(ngModel)]="selectedPH"
+          (onSelect)="phSelect($event)"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+      <div class="col">
+        <label for="dut">DUT:</label>
+        <ng-multiselect-dropdown
+          [settings]="DUTSettings"
+          [data]="duts"
+          [(ngModel)]="selectedDUT"
+          (onSelect)="dutSelect($event)"
+        >
+        </ng-multiselect-dropdown>
       </div>
     </div>
-    <div class="container">
-      <div class="row">
-        <div class="col">
-            <label for="project">PH:</label>
-            <ng-multiselect-dropdown [settings]="SingleSettings" [data]="phs" [(ngModel)]="selectedPH" (onSelect)="phSelect($event)">
+    <div class="row">
+      <div class="col">
+        <label for="temperature">Temperature (°C):</label>
+        <input
+          type="text"
+          class="form-control"
+          name="temperature"
+          [(ngModel)]="temperature"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="humidity">Humidity (%):</label>
+        <input
+          type="text"
+          class="form-control"
+          name="humidity"
+          [(ngModel)]="humidity"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="pressure">Ambient pressure (kPa):</label>
+        <input
+          type="text"
+          class="form-control"
+          name="pressure"
+          [(ngModel)]="pressure"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="maxV">Maximum voltage (kV):</label>
+        <input
+          type="text"
+          class="form-control"
+          name="maxV"
+          [(ngModel)]="maxV"
+          [disabled]="completed"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="Date">Date:</label>
+        <input
+          type="date"
+          class="form-control"
+          name="Date"
+          [(ngModel)]="date"
+          [disabled]="completed"
+          required
+        />
+      </div>
+      <div class="col">
+        <label for="receipt">Receipt date:</label>
+        <input
+          type="date"
+          class="form-control"
+          name="receipt"
+          [(ngModel)]="receipt"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="frequency">Rated frequency:</label>
+        <input
+          type="text"
+          class="form-control"
+          name="frequency"
+          [(ngModel)]="frequency"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="sample">Sample number:</label>
+        <input
+          type="text"
+          class="form-control"
+          name="sample"
+          [(ngModel)]="sample"
+          [disabled]="completed"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="primary">Primary terminal markings:</label>
+        <input
+          type="text"
+          class="form-control"
+          name="primary"
+          [(ngModel)]="primary"
+          [disabled]="completed"
+        />
+      </div>
+      <div class="col">
+        <label for="secondary">Secondary terminal markings:</label>
+        <input
+          type="text"
+          class="form-control"
+          name="secondary"
+          [(ngModel)]="secondary"
+          [disabled]="completed"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="workers">Who realized the test:</label>
+        <ng-multiselect-dropdown
+          [settings]="MultipleSettings"
+          [data]="workers"
+          [(ngModel)]="selectedWorker"
+          [disabled]="completed"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+      <div class="col">
+        <label for="workers">Equipment used:</label>
+        <ng-multiselect-dropdown
+          [settings]="MultipleSettings"
+          [data]="equipos"
+          [(ngModel)]="selectedEquipo"
+          [disabled]="completed"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+      <div class="col">
+        <label for="workers">Auxiliar Equipment:</label>
+        <ng-multiselect-dropdown
+          [settings]="MultipleSettings"
+          [data]="equipos"
+          [(ngModel)]="selectedAuxiliar"
+          [disabled]="completed"
+        >
+        </ng-multiselect-dropdown>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-1 form-group">
+        <button
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#loadModal"
+          class="btn btn-primary"
+          style="margin-top: 30px"
+          [disabled]="completed"
+        >
+          Load
+        </button>
+      </div>
+      <div class="col-6"></div>
+
+      <div class="col-1 form-group">
+        <button
+          type="button"
+          class="btn btn-success"
+          style="margin-top: 30px"
+          (click)="submit()"
+          [disabled]="completed"
+        >
+          Save
+        </button>
+      </div>
+
+      <div class="col-1 form-group">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          style="margin-top: 30px"
+          (click)="generate()"
+          [disabled]="completed"
+        >
+          Generate
+        </button>
+      </div>
+
+      <div class="col-2 form-group">
+        <button
+          type="button"
+          data-bs-toggle="modal"
+          data-bs-target="#createComponentModal"
+          class="btn btn-primary"
+          style="margin-top: 30px"
+          (click)="cleanModal()"
+          [disabled]="completed"
+        >
+          Add Impulse Test
+        </button>
+      </div>
+
+      <div class="col-1 form-group">
+        <button
+          type="button"
+          class="btn btn-success"
+          style="margin-top: 30px"
+          (click)="complete()"
+          [disabled]="completed"
+        >
+          complete
+        </button>
+      </div>
+    </div>
+
+    <div class="row text-center pt-4">
+      <h3>Impulse Test</h3>
+    </div>
+    <div class="table-responsive pb-3" style="margin-top: 30px">
+      <table class="table table-light table-striped">
+        <thead>
+          <tr class="table-success">
+            <th scope="col"># IM</th>
+            <th scope="col">PULSE</th>
+            <th scope="col">Ut (kV)</th>
+            <th scope="col">T1 (µs)</th>
+            <th scope="col">T2 (µs)</th>
+            <th scope="col">β (%)</th>
+            <th scope="col">Ipk(kA) max</th>
+            <th scope="col">Ipk(A) min</th>
+            <th scope="col">Approved/Not approved</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let component of components; index as i">
+            <td>{{ i + 1 }}</td>
+            <td>{{ component.pulse }}</td>
+            <td>{{ component.ut }}</td>
+            <td>{{ component.t1 }}</td>
+            <td>{{ component.t2 }}</td>
+            <td>{{ component.beta }}</td>
+            <td>{{ component.max }}</td>
+            <td>{{ component.min }}</td>
+            <td>{{ component.approved }}</td>
+            <td>
+              <button
+                type="button"
+                (click)="clickComponent(i)"
+                data-bs-toggle="modal"
+                data-bs-target="#editComponentModal"
+                class="btn btn-warning"
+                [disabled]="completed"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                (click)="clickComponent(i)"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteComponentModal"
+                class="btn btn-danger"
+                [disabled]="completed"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Agregar Componente -->
+<div
+  class="modal fade"
+  id="createComponentModal"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Add Impulse Test</h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Pulse</label>
+            <ng-multiselect-dropdown
+              [settings]="SingleSettings"
+              [data]="Pulses"
+              [(ngModel)]="componentPulse"
+            >
             </ng-multiselect-dropdown>
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">Ut (kV)</label>
+            <input type="text" [(ngModel)]="componentUT" class="form-control" />
+          </div>
         </div>
-        <div class="col">
-            <label for="dut">DUT:</label>
-            <ng-multiselect-dropdown [settings]="DUTSettings" [data]="duts" [(ngModel)]="selectedDUT" (onSelect)="dutSelect($event)">
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">T1 (µs)</label>
+            <input type="text" [(ngModel)]="componentT1" class="form-control" />
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">T2 (µs)</label>
+            <input type="text" [(ngModel)]="componentT2" class="form-control" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">β (%)</label>
+            <input
+              type="text"
+              [(ngModel)]="componentBeta"
+              class="form-control"
+            />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Ipk(kA) max</label>
+            <input
+              type="text"
+              [(ngModel)]="componentMax"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Ipk(A) min</label>
+            <input
+              type="text"
+              [(ngModel)]="componentMin"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">Approved/Not Approved</label>
+            <ng-multiselect-dropdown
+              [settings]="SingleSettings"
+              [data]="Approved"
+              [(ngModel)]="componentApproved"
+            >
             </ng-multiselect-dropdown>
+          </div>
         </div>
       </div>
-      <div class="row">
-        <div class="col">
-            <label for="temperature">Temperature (°C):</label>
-            <input type="text" class="form-control" name="temperature" [(ngModel)]="temperature" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="humidity">Humidity (%):</label>
-            <input type="text" class="form-control" name="humidity" [(ngModel)]="humidity" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="pressure">Ambient pressure (kPa):</label>
-            <input type="text" class="form-control" name="pressure" [(ngModel)]="pressure" [disabled]="completed">
-        </div>
-        <div class="col">
-          <label for="maxV">Maximum voltage (kV):</label>
-          <input type="text" class="form-control" name="maxV" [(ngModel)]="maxV" [disabled]="completed">
-      </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <label for="Date">Date:</label>
-          <input type="date" class="form-control" name="Date" [(ngModel)]="date" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="receipt">Receipt date:</label>
-            <input type="date" class="form-control" name="receipt" [(ngModel)]="receipt" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="frequency">Rated frequency:</label>
-            <input type="text" class="form-control" name="frequency" [(ngModel)]="frequency" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="sample">Sample number:</label>
-            <input type="text" class="form-control" name="sample" [(ngModel)]="sample" [disabled]="completed">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-            <label for="primary">Primary terminal markings:</label>
-            <input type="text" class="form-control" name="primary" [(ngModel)]="primary" [disabled]="completed">
-        </div>
-        <div class="col">
-            <label for="secondary">Secondary terminal markings:</label>
-            <input type="text" class="form-control" name="secondary" [(ngModel)]="secondary" [disabled]="completed">
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <label for="workers">Who realized the test:</label>
-          <ng-multiselect-dropdown [settings]="MultipleSettings" [data]="workers" [(ngModel)]="selectedWorker" [disabled]="completed">
-          </ng-multiselect-dropdown>
-        </div>
-        <div class="col">
-          <label for="workers">Equipment used:</label>
-          <ng-multiselect-dropdown [settings]="MultipleSettings" [data]="equipos" [(ngModel)]="selectedEquipo" [disabled]="completed">
-          </ng-multiselect-dropdown>
-        </div>
-        <div class="col">
-          <label for="workers">Auxiliar Equipment:</label>
-          <ng-multiselect-dropdown [settings]="MultipleSettings" [data]="equipos" [(ngModel)]="selectedAuxiliar" [disabled]="completed">
-          </ng-multiselect-dropdown>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-1 form-group">
-          <button type="button" data-bs-toggle="modal" data-bs-target="#loadModal" class="btn btn-primary"
-            style="margin-top: 30px;" [disabled]="completed">
-            Load
-          </button>
-        </div>
-        <div class="col-6"></div>
-  
-        <div class="col-1 form-group">
-          <button type="button" class="btn btn-success" style="margin-top: 30px;" (click)="submit()" [disabled]="completed">
-            Save
-          </button>
-        </div>
 
-        <div class="col-1 form-group">
-          <button type="button" class="btn btn-secondary" style="margin-top: 30px;" (click)="generate()" [disabled]="completed">
-            Generate
-          </button>
-        </div>
-  
-        <div class="col-2 form-group">
-          <button type="button" data-bs-toggle="modal" data-bs-target="#createComponentModal" class="btn btn-primary"
-            style="margin-top: 30px;" (click)="cleanModal()" [disabled]="completed">
-            Add Impulse Test
-          </button>
-        </div>
-
-        <div class="col-1 form-group">
-          <button type="button" class="btn btn-success" style="margin-top: 30px;" (click)="complete()" [disabled]="completed">
-            complete
-          </button>
-        </div>
-      </div>
-  
-      <div class="row text-center pt-4">
-        <h3>Impulse Test</h3>
-      </div>
-      <div class="table-responsive pb-3" style="margin-top: 30px;">
-        <table class="table table-light table-striped">
-          <thead>
-            <tr class="table-success">
-              <th scope="col"># IM</th>
-              <th scope="col">PULSE</th>
-              <th scope="col">Ut (kV)</th>
-              <th scope="col">T1 (µs)</th>
-              <th scope="col">T2 (µs)</th>
-              <th scope="col">β (%)</th>
-              <th scope="col">Ipk(kA) max</th>
-              <th scope="col">Ipk(A) min</th>
-              <th scope="col">Approved/Not approved</th>
-              <th scope="col"></th>
-            </tr>
-          </thead>
-  
-          <tbody>
-            <tr *ngFor="let component of components; index as i">
-              <td>{{i + 1}}</td>
-              <td>{{component.pulse}}</td>
-              <td>{{component.ut}}</td>
-              <td>{{component.t1}}</td>
-              <td>{{component.t2}}</td>
-              <td>{{component.beta}}</td>
-              <td>{{component.max}}</td>
-              <td>{{component.min}}</td>
-              <td>{{component.approved}}</td>
-              <td>
-                <button type="button" (click)="clickComponent(i)" data-bs-toggle="modal"
-                  data-bs-target="#editComponentModal" class="btn btn-warning" [disabled]="completed">
-                  Edit
-                </button>
-                <button type="button" (click)="clickComponent(i)" data-bs-toggle="modal"
-                data-bs-target="#deleteComponentModal" class="btn btn-danger" [disabled]="completed">
-                  Delete
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="modal-footer">
+        <button
+          type="button"
+          (click)="addComponent()"
+          class="btn btn-primary"
+          data-bs-dismiss="modal"
+        >
+          Add
+        </button>
       </div>
     </div>
   </div>
-  
-  <!-- Modal Agregar Componente -->
-  <div class="modal fade" id="createComponentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5">
-            Add Impulse Test
-          </h1>
-  
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-  
-        <div class="modal-body">
-          <div class="row mb-3">
-            <div class="col-6">
-              <label class="form-label">Pulse</label>
-              <ng-multiselect-dropdown [settings]="SingleSettings" [data]="Pulses" [(ngModel)]="componentPulse">
-              </ng-multiselect-dropdown>
-            </div>
-  
-            <div class="col-6">
-                <label class="form-label">Ut (kV)</label>
-                <input type="text" [(ngModel)]="componentUT" class="form-control">
-            </div>
-          </div>
-  
-          <div class="row mb-3">
-            <div class="col-6">
-              <label class="form-label">T1 (µs)</label>
-              <input type="text" [(ngModel)]="componentT1" class="form-control">
-            </div>
-  
-            <div class="col-6">
-                <label class="form-label">T2 (µs)</label>
-                <input type="text" [(ngModel)]="componentT2" class="form-control">
-            </div>
-          </div>
-  
-          <div class="row mb-3">
-            <div class="col-6">
-                <label class="form-label">β (%)</label>
-                <input type="text" [(ngModel)]="componentBeta" class="form-control">
-            </div>
-            <div class="col-6">
-                <label class="form-label">Ipk(kA) max</label>
-                <input type="text" [(ngModel)]="componentMax" class="form-control">
-            </div>
+</div>
+
+<!-- Modal Editar Componente -->
+<div
+  class="modal fade"
+  id="editComponentModal"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Edit Test</h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Pulse</label>
+            <ng-multiselect-dropdown
+              [settings]="SingleSettings"
+              [data]="Pulses"
+              [(ngModel)]="editedComponent.Pulse"
+            >
+            </ng-multiselect-dropdown>
           </div>
 
-          <div class="row mb-3">
-            <div class="col-6">
-                <label class="form-label">Ipk(A) min</label>
-                <input type="text" [(ngModel)]="componentMin" class="form-control">
-            </div>
-
-            <div class="col-6">
-              <label class="form-label">Approved/Not Approved</label>
-              <ng-multiselect-dropdown [settings]="SingleSettings" [data]="Approved" [(ngModel)]="componentApproved">
-              </ng-multiselect-dropdown>
-            </div>
+          <div class="col-6">
+            <label class="form-label">Ut (kV)</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.ut"
+              class="form-control"
+            />
           </div>
         </div>
-  
-        <div class="modal-footer">
-          <button type="button" (click)="addComponent()" class="btn btn-primary" data-bs-dismiss="modal">
-            Add
-          </button>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">T1 (µs)</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.t1"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">T2 (µs)</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.t2"
+              class="form-control"
+            />
+          </div>
         </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">β (%)</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.beta"
+              class="form-control"
+            />
+          </div>
+          <div class="col-6">
+            <label class="form-label">Ipk(kA) max</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.max"
+              class="form-control"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-6">
+            <label class="form-label">Ipk(A) min</label>
+            <input
+              type="text"
+              [(ngModel)]="editedComponent.min"
+              class="form-control"
+            />
+          </div>
+
+          <div class="col-6">
+            <label class="form-label">Approved/Not Approved</label>
+            <ng-multiselect-dropdown
+              [settings]="SingleSettings"
+              [data]="Approved"
+              [(ngModel)]="editedComponent.Approved"
+            >
+            </ng-multiselect-dropdown>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          (click)="editComponent()"
+          class="btn btn-primary"
+          data-bs-dismiss="modal"
+        >
+          Edit
+        </button>
       </div>
     </div>
   </div>
-  
-  <!-- Modal Editar Componente -->
-  <div class="modal fade" id="editComponentModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5">
-            Edit Test
-          </h1>
-  
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-  
-        <div class="modal-body">
-            <div class="row mb-3">
-              <div class="col-6">
-                <label class="form-label">Pulse</label>
-                <ng-multiselect-dropdown [settings]="SingleSettings" [data]="Pulses" [(ngModel)]="editedComponent.Pulse">
-                </ng-multiselect-dropdown>
-              </div>
-    
-              <div class="col-6">
-                  <label class="form-label">Ut (kV)</label>
-                  <input type="text" [(ngModel)]="editedComponent.ut" class="form-control">
-              </div>
-            </div>
-    
-            <div class="row mb-3">
-              <div class="col-6">
-                <label class="form-label">T1 (µs)</label>
-                <input type="text" [(ngModel)]="editedComponent.t1" class="form-control">
-              </div>
-    
-              <div class="col-6">
-                  <label class="form-label">T2 (µs)</label>
-                  <input type="text" [(ngModel)]="editedComponent.t2" class="form-control">
-              </div>
-            </div>
-    
-            <div class="row mb-3">
-              <div class="col-6">
-                  <label class="form-label">β (%)</label>
-                  <input type="text" [(ngModel)]="editedComponent.beta" class="form-control">
-              </div>
-              <div class="col-6">
-                  <label class="form-label">Ipk(kA) max</label>
-                  <input type="text" [(ngModel)]="editedComponent.max" class="form-control">
-              </div>
-            </div>
-  
-            <div class="row mb-3">
-              <div class="col-6">
-                  <label class="form-label">Ipk(A) min</label>
-                  <input type="text" [(ngModel)]="editedComponent.min" class="form-control">
-              </div>
+</div>
 
-              <div class="col-6">
-                <label class="form-label">Approved/Not Approved</label>
-                <ng-multiselect-dropdown [settings]="SingleSettings" [data]="Approved" [(ngModel)]="editedComponent.Approved">
-                </ng-multiselect-dropdown>
-              </div>
-            </div>
-        </div>
-  
-        <div class="modal-footer">
-          <button type="button" (click)="editComponent()" class="btn btn-primary" data-bs-dismiss="modal">
-            Edit
-          </button>
-        </div>
+<!-- Modal Eliminar Componente -->
+<div
+  class="modal fade"
+  id="deleteComponentModal"
+  tabindex="-1"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Delete test</h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body">
+        You are about to delete an impulse test. Are you sure?
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          (click)="deleteComponent()"
+          class="btn btn-danger"
+          data-bs-dismiss="modal"
+        >
+          Delete
+        </button>
       </div>
     </div>
   </div>
-  
-  <!-- Modal Eliminar Componente -->
-  <div class="modal fade" id="deleteComponentModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5">
-            Delete test
-          </h1>
-  
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-  
-        <div class="modal-body">
-            You are about to delete an impulse test. Are you sure?
-        </div>
-  
-        <div class="modal-footer">
-          <button type="button" (click)="deleteComponent()" class="btn btn-danger" data-bs-dismiss="modal">
-            Delete
-          </button>
-        </div>
+</div>
+
+<!-- Modal Cargar Datos -->
+<div
+  class="modal fade"
+  id="loadModal"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  tabindex="-1"
+  aria-labelledby="staticBackdropLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">
+          Load from files
+        </h1>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
       </div>
-    </div>
-  </div>
-
-  <!-- Modal Cargar Datos -->
-  <div
-    class="modal fade"
-    id="loadModal"
-    data-bs-backdrop="static"
-    data-bs-keyboard="false"
-    tabindex="-1"
-    aria-labelledby="staticBackdropLabel"
-    aria-hidden="true"
-  >
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="staticBackdropLabel">
-            Load from files
-          </h1>
-
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <form (ngSubmit)="load($event)">
-            <div class="form-group">
-              <fieldset>
-                <div class="row">
-                  <div class="col">
-                    <label for="file">Files</label>
-                    <input
-                      id="file"
-                      name="file"
-                      type="file"
-                      class="form-control"
-                      multiple
-                    />
-                  </div>
+      <div class="modal-body">
+        <form (ngSubmit)="load($event)">
+          <div class="form-group">
+            <fieldset>
+              <div class="row">
+                <div class="col">
+                  <label for="file">Files</label>
+                  <input
+                    id="file"
+                    name="file"
+                    type="file"
+                    class="form-control"
+                    multiple
+                  />
                 </div>
-                <div class="row">
-                  <div class="col-8"></div>
-                  <div class="col" style="margin-top: 15px">
-                    <button
-                      type="submit"
-                      class="btn btn-primary btn-1"
-                      data-bs-dismiss="modal"
-                    >
-                      Load
-                    </button>
-                  </div>
+              </div>
+              <div class="row">
+                <div class="col-8"></div>
+                <div class="col" style="margin-top: 15px">
+                  <button
+                    type="submit"
+                    class="btn btn-primary btn-1"
+                    data-bs-dismiss="modal"
+                  >
+                    Load
+                  </button>
                 </div>
-              </fieldset>
-            </div>
-          </form>
-        </div>
+              </div>
+            </fieldset>
+          </div>
+        </form>
       </div>
     </div>
   </div>
+</div>
