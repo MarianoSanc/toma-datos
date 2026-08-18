@@ -38,6 +38,7 @@ export class Pt03Component {
     { id: '820-0000HV Test', name: '820-0000 GENERADOR DE IMPULSOS' },
     { id: '648-0000HV Test', name: '648-0000 SISTEMA DE MEDIDA PARA IG' },
     { id: '648-0502HV Test', name: '648-0502 SHUNT Q 0.47 Ohm' },
+    { id: '648-0500HV Test', name: '648-0500 SHUNT 0.1 ohm' },
   ];
   selectedAuxiliar: any = [
     { id: '626-0000HV Test', name: '626-0000 Termohigrometro Digital TM-183' },
@@ -218,7 +219,7 @@ export class Pt03Component {
       if (!(await this.auth.authorized())) {
         alert('No estas autorizado');
         window.location.replace(
-          'http://' + window.location.host + '/menu-sagep',
+          'http://' + window.location.host + '/menu-sagep'
         );
       }
     }, 7000);
@@ -391,7 +392,12 @@ export class Pt03Component {
   }
 
   dutSelect(item: any) {
+    console.log('DUT seleccionado:', item);
+    console.log('Descripción completa:', item.description);
+
     let snumber: any = item.description.split(' ');
+    console.log('Partes de la descripción:', snumber);
+    console.log('Número de serie extraído:', snumber.at(-1));
     snumber = snumber.at(-1);
     let main = {
       bd: 'toma_datos',
@@ -485,7 +491,7 @@ export class Pt03Component {
                 result.result.forEach((element: any) => {
                   let p = this.Pulses.find((e: any) => e.name == element.pulse);
                   let a = this.Approved.find(
-                    (e: any) => e.name == element.approved,
+                    (e: any) => e.name == element.approved
                   );
                   aux.push({
                     Pulse: p != undefined ? [p] : [],
@@ -523,7 +529,7 @@ export class Pt03Component {
               if (result.result.length > 0) {
                 result.result.forEach((element: any) => {
                   let p = this.workers.find(
-                    (e: any) => e.id == element.id_user,
+                    (e: any) => e.id == element.id_user
                   );
                   aux.push({
                     id: p.id,
@@ -553,7 +559,7 @@ export class Pt03Component {
               if (result.result.length > 0) {
                 result.result.forEach((element: any) => {
                   let p = this.equipos.find(
-                    (e: any) => e.id == element.id_equipment,
+                    (e: any) => e.id == element.id_equipment
                   );
                   aux.push({
                     id: p.id,
@@ -583,7 +589,7 @@ export class Pt03Component {
               if (result.result.length > 0) {
                 result.result.forEach((element: any) => {
                   let p = this.equipos.find(
-                    (e: any) => e.id == element.id_equipment,
+                    (e: any) => e.id == element.id_equipment
                   );
                   aux.push({
                     id: p.id,
@@ -685,6 +691,7 @@ export class Pt03Component {
               name: '648-0000 SISTEMA DE MEDIDA PARA IG',
             },
             { id: '648-0502HV Test', name: '648-0502 SHUNT Q 0.47 Ohm' },
+            { id: '648-0500HV Test', name: '648-0500 SHUNT 0.1 ohm' },
           ];
           this.selectedAuxiliar = [
             {
